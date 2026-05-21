@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///C:/Users/dharunsj/Downloads/TestData.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADB Debug Tool - Data Entry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #00d4ff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #a0c4ff;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .input-with-dropdown {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-with-dropdown input[type="text"] {
+            flex: 1;
+        }
+
+        select {
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            min-width: 140px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+
+        select option {
+            background: #1a1a2e;
+            color: #ffffff;
+        }
+
+        .btn-copy {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-copy:active {
+            transform: translateY(0);
+        }
+
+        .btn-copy.copied {
+            background: linear-gradient(135deg, #00e676, #00c853);
+        }
+
+        .preview {
+            margin-top: 25px;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+
+        .preview h3 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .preview pre {
+            color: #e0e0e0;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.6;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #00e676;
+            color: #1a1a2e;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ADB Debug Tool</h1>
+
+        <div class="form-group">
+            <label>Account Details</label>
+            <input type="text" id="accountDetails" placeholder="e.g., guiqs+moments_ring_pro2@amazon.com / A17LD7COW21F8X">
+        </div>
+
+        <div class="form-group">
+            <label>Device Details</label>
+            <input type="text" id="deviceDetails" placeholder="e.g., Grove/[MAC_ADDRESS]">
+        </div>
+
+        <div class="form-group">
+            <label>Build Details</label>
+            <input type="text" id="buildDetails" placeholder="e.g., RMAIN1/3201">
+        </div>
+
+        <div class="form-group">
+            <label>SHUG APK</label>
+            <div class="input-with-dropdown">
+                <input type="text" id="shugApk" placeholder="e.g., 1.0.191505.0">
+                <select id="shugType">
+                    <option value="Sideloaded">Sideloaded</option>
+                    <option value="Default">Default</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>RTCSC</label>
+            <div class="input-with-dropdown">
+                <input type="text" id="rtcsc" placeholder="e.g., 1.0.1516.0">
+                <select id="rtcscType">
+                    <option value="Sideloaded">Sideloaded</option>
+                    <option value="Default">Default</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-copy" id="copyBtn" onclick="copyToClipboard()">📋 Copy to Clipboard</button>
+
+        <div class="preview" id="preview">
+            <h3>Preview</h3>
+            <pre id="previewText"></pre>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">✅ Copied to Clipboard!</div>
+
+    <script>
+        // Live preview update
+        const fields = ['accountDetails', 'deviceDetails', 'buildDetails', 'shugApk', 'rtcsc', 'shugType', 'rtcscType'];
+        fields.forEach(id => {
+            document.getElementById(id).addEventListener('input', updatePreview);
+            document.getElementById(id).addEventListener('change', updatePreview);
+        });
+
+        function getFormattedText() {
+            const account = document.getElementById('accountDetails').value.trim();
+            const device = document.getElementById('deviceDetails').value.trim();
+            const build = document.getElementById('buildDetails').value.trim();
+            const shug = document.getElementById('shugApk').value.trim();
+            const shugType = document.getElementById('shugType').value;
+            const rtcsc = document.getElementById('rtcsc').value.trim();
+            const rtcscType = document.getElementById('rtcscType').value;
+
+            let text = '';
+            text += `Account details: ${account}
+`;
+            text += `Device details: ${device}
+`;
+            text += `Build details: ${build}
+`;
+            text += `SHUG APK: ${shug} (${shugType})
+`;
+            text += `RTCSC: ${rtcsc} (${rtcscType})`;
+
+            return text;
+        }
+
+        function updatePreview() {
+            const preview = document.getElementById('preview');
+            const previewText = document.getElementById('previewText');
+            const text = getFormattedText();
+
+            if (document.getElementById('accountDetails').value || 
+                document.getElementById('deviceDetails').value || 
+                document.getElementById('shugApk').value) {
+                preview.style.display = 'block';
+                previewText.textContent = text;
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function copyToClipboard() {
+            const text = getFormattedText();
+
+            navigator.clipboard.writeText(text).then(() => {
+                // Show toast notification
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+
+                // Change button style
+                const btn = document.getElementById('copyBtn');
+                btn.classList.add('copied');
+                btn.textContent = '✅ Copied!';
+
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    btn.classList.remove('copied');
+                    btn.textContent = '📋 Copy to Clipboard';
+                }, 2000);
+            }).catch(err => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            });
+        }
+    </script>
+
+
+
+</body></html>
